@@ -125,8 +125,12 @@ static int mf(int row){
 int game_init(Game *g){
     memset(g,0,sizeof(*g));
     init_dir();
-    if(SDL_Init(SDL_INIT_VIDEO)<0){fprintf(stderr,"SDL:%s\n",SDL_GetError());return 0;}
+    if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO)<0){fprintf(stderr,"SDL:%s\n",SDL_GetError());return 0;}
     if(!(IMG_Init(IMG_INIT_PNG)&IMG_INIT_PNG))fprintf(stderr,"IMG:%s\n",IMG_GetError());
+    Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
+    char mpath[512]; snprintf(mpath,512,"%smusic.mp3",ADIR);
+    Mix_Music *music = Mix_LoadMUS(mpath);
+    if(music) Mix_PlayMusic(music, -1);
     g->window=SDL_CreateWindow(TITLE,SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,
         WINDOW_W,WINDOW_H,0);
     if(!g->window)return 0;
@@ -198,7 +202,7 @@ void game_quit(Game *g){
     if(g->t_heart)    SDL_DestroyTexture(g->t_heart);
     if(g->renderer)   SDL_DestroyRenderer(g->renderer);
     if(g->window)     SDL_DestroyWindow(g->window);
-    IMG_Quit(); SDL_Quit();
+    Mix_HaltMusic(); Mix_CloseAudio(); IMG_Quit(); SDL_Quit();
 }
 
 void game_reset(Game *g){

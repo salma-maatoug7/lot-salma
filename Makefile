@@ -1,6 +1,6 @@
 CC      = gcc
 CFLAGS  = -Wall -Wextra -O2 $(shell sdl2-config --cflags)
-LDFLAGS = $(shell sdl2-config --libs) -lSDL2_image -lm
+LDFLAGS = $(shell sdl2-config --libs) -lSDL2_image -lSDL2_mixer -lm
 
 TARGET  = fight_game
 SRC     = main.c source.c
